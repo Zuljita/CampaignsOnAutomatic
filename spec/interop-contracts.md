@@ -10,6 +10,7 @@
 | `regions/*/region.md` | `region` | Hexes on Automatic | all |
 | `regions/*/hexes/*.md` | `hex` | Hexes on Automatic | all |
 | `settlements/*.md` | `settlement` | Towns on Automatic | all |
+| `settlements/*/state/` | — | Towns on Automatic | TOA only (opaque) |
 | `sites/*/site.md`, `key.md`, `state/` | `site` | Dungeons on Automatic | all |
 | `npcs/*.md`, `factions/*.md` | `npc`/`faction` | shared (minting app or GM; see entity-model) | all |
 | `quests/*.md` | `quest` | GM (apps may mint stubs, `oa_status: stub`) | all |
@@ -276,6 +277,13 @@ Managed sections: `overview`, `locations` (keyed places of interest),
 `rumors` (rumor table in DOA's `- **[true|false|partial]** text` + indented
 `*GM:*` grammar — the same shape DOA's Adventure Frame emits, so dungeon
 rumors can be merged in verbatim).
+
+The settlement's opaque app save (the full TownState) lives beside the note
+at `settlements/<slug>/state/toa-<system>-<seed>.json` per the main spec's
+entity-state-attachments convention: the note stays a flat file so
+hexes-minted stubs and existing wikilinks never move, and TOA's "open from
+vault" flow discovers towns by that path pattern. Apps other than TOA never
+open these; the vault ships them around byte-for-byte.
 
 ### `site` — sites/\<slug\>/ (DOA)
 
