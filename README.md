@@ -53,9 +53,10 @@ and saved state are the artifacts of record.
 ## Status
 
 Spec 0.2.0 (draft) — 0.1.0 plus the campaign layer: calendar, quests, maps with
-pins, reveal states, and a per-hex facet lane (`hex.tags`) (all additive; 0.1.0
-vaults remain valid). Hexes on Automatic is the first vault-native writer and
-Campaigns on Automatic the first whole-vault reader;
+pins, reveal states, the campaign note's `setting-questions` region, and a
+per-hex facet lane (`hex.tags`) (all additive; 0.1.0 vaults remain valid).
+Hexes on Automatic is the first vault-native writer and Campaigns on Automatic
+the first whole-vault reader;
 Dungeons on Automatic's existing GM markdown + state exports drop into a vault
 by hand today (Stage 0 in the interop contracts), with native support staged
 behind it.
