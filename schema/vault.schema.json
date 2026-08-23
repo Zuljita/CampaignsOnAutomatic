@@ -202,6 +202,11 @@
           "type": "array",
           "description": "What makes travel or entry hard — the fourth hex layer (biome / features / residents / obstacles).",
           "items": { "enum": ["ford", "bridge", "pass", "cliffs", "bog", "scree", "dense_growth", "flood_plain", "toll", "no_water"] }
+        },
+        "tags": {
+          "type": "array",
+          "description": "Facet ids the writing lens attached to this hex — theme/tone/hazard flavor that cuts across the four layers (e.g. haunted, bleak, trade_route). Deliberately an OPEN vocabulary: each lens defines its own closed list and readers keep ids they do not know. NOT the note's top-level `tags:`, which is the GM's own lane and no generator may rewrite.",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$" }
         }
       }
     },
