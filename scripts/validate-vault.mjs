@@ -279,6 +279,11 @@ function validateKindBlock(fm, rel) {
       if (hex.obstacles !== undefined && (!Array.isArray(hex.obstacles) || hex.obstacles.some((o) => !HEX_OBSTACLES.has(o)))) {
         err("hex_obstacles", "hex.obstacles contains values outside the closed vocabulary", rel);
       }
+      // Facet lane (optional): an OPEN vocabulary, so shape only — snake_case
+      // slugs. Membership is each writing lens's business, not the spec's.
+      if (hex.tags !== undefined && (!Array.isArray(hex.tags) || hex.tags.some((t) => typeof t !== "string" || !OA_ID_RE.test(t)))) {
+        err("hex_tags", "hex.tags must be an array of snake_case facet ids", rel);
+      }
       if (typeof regionRef === "string" && typeof hex.coord === "string" && typeof fm.oa_id === "string") {
         const expected = `${regionRef}_hex_${hex.coord}`;
         if (fm.oa_id !== expected) {

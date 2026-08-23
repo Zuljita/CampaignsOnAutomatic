@@ -16,9 +16,11 @@ derive from. It also gives the campaign note a **setting-questions** managed
 region: the GM's own answers to the questions players ask about a setting,
 kept in the vault where every lens can read them — and, for the ones the
 campaign cannot answer yet, the **`npc` commission kind**, so "there is no
-wizard in this land" can become a work order for the app that makes people
-(see [interop-contracts.md](interop-contracts.md)). Files that use none of the new
-vocabulary may keep stamping `oa_spec: 0.1.0`.
+wizard in this land" can become a work order for the app that makes people.
+It opens a **facet lane** on hexes (`hex.tags`) besides, the one open
+vocabulary in the hex block, for flavor that cuts across the four layers.
+(Both are described in [interop-contracts.md](interop-contracts.md).) Files
+that use none of the new vocabulary may keep stamping `oa_spec: 0.1.0`.
 
 ## What this is
 

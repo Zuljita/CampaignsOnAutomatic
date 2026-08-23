@@ -223,6 +223,7 @@ hex:
   biome: cold_marsh              # derived <climate>_<terrain>; must agree
   features: [lair, ruin]         # closed vocabulary of overlay features
   obstacles: [bog, ford]         # closed vocabulary, see hexBlock.obstacles
+  tags: [haunted, bleak]         # OPEN facet vocabulary — see below
 oa_refs:
   region: reg_b8h2m4
   settlement: set_a77c1p         # if a settlement sits in this hex
@@ -233,6 +234,23 @@ oa_refs:
       package: enraged-eggplant-monsters@0.5.0
       bestiaryUrl: https://dungeonsonautomatic.com/monsters#doa_giant_toad
 ```
+
+`hex.tags` is the hex's **facet lane**: short flavor ids that cut across the
+four layers rather than belonging to any one of them — `haunted`, `bleak`,
+`trade_route`. Unlike terrain, features, and obstacles it is an **open**
+vocabulary. Each writing lens owns its own closed list (HOA's ships as
+`systems/hoa/tags.json`) and stays inside it; the spec constrains only the
+shape, snake_case slugs matching the `oa_id` grammar. Readers keep ids they
+do not recognize and must not drop them.
+
+This is deliberately *not* the note's top-level `tags:` array. That one is
+the human lane, where the rule is *append, never remove GM tags* — which
+means it can only ever grow. A facet lane has to be able to shrink: polish a
+region again and a hex that was `bleak` may come back `bountiful`. Writing
+facets to the human lane would strand the stale ones there forever, and a
+writer that pruned them would be deleting GM tags. `hex.tags` lives in the
+machine lane inside the `hex:` block instead, where each export rewrites the
+whole list and the GM's own `tags:` is never touched.
 
 Managed sections: `description` (what travelers see, including voiced
 obstacle notes), `encounters` (hex-scoped encounter guidance, monster refs by
