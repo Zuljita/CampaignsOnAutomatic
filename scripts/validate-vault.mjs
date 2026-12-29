@@ -683,10 +683,10 @@ function splitSegments(body) {
 }
 
 function segmentInPlayerView(fm, segment) {
+  if (segment.section === "secret") return false;
   if (fm.oa_audience === "player") return true;
   if (fm.oa_reveal === undefined || fm.oa_reveal === null) return false;
   if (segment.kind === "gm") return false;
-  if (segment.section === "secret") return false;
   if (fm.oa_reveal.status === "revealed") return true;
   return Array.isArray(fm.oa_reveal.sections) && fm.oa_reveal.sections.includes(segment.section);
 }
@@ -731,7 +731,7 @@ function derivePlayerFiles() {
     let body;
     if (fm.oa_audience === "player") {
       // Segment boundaries normalize to exactly one blank line on join.
-      body = splitSegments(note.body).map((s) => stripGmMarkers(s.text).replace(/^\n+/, "").replace(/\n+$/, "")).join("\n\n").trim();
+      body = splitSegments(note.body).filter((s) => segmentInPlayerView(fm, s)).map((s) => stripGmMarkers(s.text).replace(/^\n+/, "").replace(/\n+$/, "")).join("\n\n").trim();
     } else {
       body = splitSegments(note.body)
         .filter((s) => segmentInPlayerView(fm, s))
