@@ -80,11 +80,13 @@ These are inherited from the family's existing rules and are load-bearing:
         hex-0102.md
   settlements/
     <settlement-slug>.md         # kind: settlement    (owner: TOA)
+    <settlement-slug>/
+      state/                     # opaque app saves (e.g. toa-dfrpg-<seed>.json)
   sites/
     <site-slug>/
       site.md                    # kind: site          (owner: DOA)
       key.md                     # GM room key export  (owner: DOA)
-      state/                     # opaque app saves (e.g. doa-dfrpg-<seed>.json)
+      state/                     # opaque app saves (e.g. doa-<seed>.json)
   npcs/
     <npc-slug>.md                # kind: npc           (owner: vault — any app may mint)
   factions/
@@ -117,6 +119,31 @@ Rules:
 - File names are human-readable slugs. Renaming a file is legal (Obsidian
   users will); identity lives in `oa_id`, and `_index/ids.json` re-resolves
   paths. Apps must resolve references id-first, path-second.
+
+### Entity state attachments
+
+One convention, every lens: an entity's opaque app save lives in a `state/`
+directory belonging to that entity, so a campaign's towns, regions, and sites
+are each loadable **per entity** — open the vault, list the saves, pick one.
+
+- **Folder-form entities** (region, site) keep `state/` inside their folder:
+  `regions/<slug>/state/`, `sites/<slug>/state/`.
+- **Flat-note entities** (settlement) use a sibling folder named by the
+  note's slug: the note stays at `settlements/<slug>.md` (existing links and
+  hexes-minted stubs never move) and the save lives at
+  `settlements/<slug>/state/`.
+- File names start with the owning app's prefix (`doa-`, `hoa-`, `toa-`) and
+  end in `.json`. The rest is the app's own: Towns writes
+  `toa-<system>-<seed>.json`, Dungeons `doa-<seed>.json`. Match on the prefix.
+  The entity id inside the blob is authoritative; the path is presentation and follows the note's current slug on re-export.
+- State files are **opaque**: only the owning app opens them; every other
+  reader ships them around byte-for-byte. They carry no frontmatter, appear
+  in no `_index`, and are exempt from note validation.
+- Discovery is by path pattern (`settlements/*/state/toa-*.json`), not by a
+  frontmatter key — a vault with no index remains fully loadable.
+- The "store the site, not the recipe" principle still governs: the state
+  file is a convenience for the owning app's re-open flow, never a promise
+  that regeneration reproduces the rendered notes.
 
 ## File format
 
