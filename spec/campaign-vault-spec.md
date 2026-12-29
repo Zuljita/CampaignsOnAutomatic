@@ -86,7 +86,7 @@ These are inherited from the family's existing rules and are load-bearing:
     <site-slug>/
       site.md                    # kind: site          (owner: DOA)
       key.md                     # GM room key export  (owner: DOA)
-      state/                     # opaque app saves (e.g. doa-dfrpg-<seed>.json)
+      state/                     # opaque app saves (e.g. doa-<seed>.json)
   npcs/
     <npc-slug>.md                # kind: npc           (owner: vault — any app may mint)
   factions/
@@ -132,9 +132,10 @@ are each loadable **per entity** — open the vault, list the saves, pick one.
   note's slug: the note stays at `settlements/<slug>.md` (existing links and
   hexes-minted stubs never move) and the save lives at
   `settlements/<slug>/state/`.
-- File names are `<app-prefix>-<system>-<seed>.json` (`doa-`, `hoa-`,
-  `toa-`); the identity inside the blob is authoritative (`oa_id`), the path
-  is presentation and follows the note's current slug on re-export.
+- File names start with the owning app's prefix (`doa-`, `hoa-`, `toa-`) and
+  end in `.json`. The rest is the app's own: Towns writes
+  `toa-<system>-<seed>.json`, Dungeons `doa-<seed>.json`. Match on the prefix.
+  The entity id inside the blob is authoritative; the path is presentation and follows the note's current slug on re-export.
 - State files are **opaque**: only the owning app opens them; every other
   reader ships them around byte-for-byte. They carry no frontmatter, appear
   in no `_index`, and are exempt from note validation.
