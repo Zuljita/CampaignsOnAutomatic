@@ -15,3 +15,7 @@ Two things are said of it at the ferry:
 
 - **[true]** The stakes along the road carry the same mark.
 - **[false]** The town wardens put it up themselves.
+
+<!-- oa:generated begin section="secret" -->
+Whoever burns the notice finds a second message on the back, in Dwarvish.
+<!-- oa:generated end -->

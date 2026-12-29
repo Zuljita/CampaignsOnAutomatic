@@ -356,7 +356,8 @@ byte for byte; the reference validator's `--write-index` derives it and
   copied id would collide with its source.
 - Body: for `oa_audience: player` sources, the source body with the
   `oa:generated` fence markers stripped (content kept; run boundaries
-  normalize to exactly one blank line). For reveal-based sources, the
+  normalize to exactly one blank line), less any `secret` section (rule 2).
+  For reveal-based sources, the
   player-visible section bodies in document order, joined by single blank
   lines, fence markers stripped. GM markers are stripped from both (rule 5).
 - Wikilinks in the exported body: a link whose target (before any `#`)
@@ -384,7 +385,8 @@ The leak rules, normative for any deriving tool:
 2. `partial` notes keep only the sections listed in `oa_reveal.sections`;
    GM prose outside managed regions is never exported (it is the GM's
    private lane) unless the note is `oa_audience: player`. A managed section
-   named `secret` is always GM-only regardless of reveal status — it is the
+   named `secret` is always GM-only regardless of reveal status, and in an
+   `oa_audience: player` note too — it is the
    established excisable-secret section (hex secrets), and `revealed` on the
    note must not sweep it along.
 3. Relationship edges export iff not `secret`, or `secret` with
