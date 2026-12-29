@@ -731,7 +731,7 @@ function derivePlayerFiles() {
     let body;
     if (fm.oa_audience === "player") {
       // Segment boundaries normalize to exactly one blank line on join.
-      body = splitSegments(note.body).map((s) => s.text.replace(/^\n+/, "").replace(/\n+$/, "")).join("\n\n").trim();
+      body = splitSegments(note.body).map((s) => stripGmMarkers(s.text).replace(/^\n+/, "").replace(/\n+$/, "")).join("\n\n").trim();
     } else {
       body = splitSegments(note.body)
         .filter((s) => segmentInPlayerView(fm, s))
